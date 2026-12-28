@@ -103,6 +103,7 @@ Prefer REST or no agent framework? The same scanners are available as:
 - **Official MCP Registry name:** `io.github.molotow11/domain-recon-mcp` (v0.1.1)
 - **Glama connector:** https://glama.ai/mcp/connectors/io.github.molotow11/domain-recon-mcp
 - **Landing page:** https://molotow11.github.io/domain-recon-mcp/
+- **Data-drop report (50 popular domains):** [`data-drop/REPORT.md`](data-drop/REPORT.md) · raw data [`data-drop/results.json`](data-drop/results.json)
 
 ## License
 
