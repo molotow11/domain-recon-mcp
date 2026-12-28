@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Domain Recon MCP — passive domain &amp; email security tools for AI agents</title>
+  <meta name="description" content="Give your AI agent 5 passive recon tools: DNS, SPF/DMARC/DKIM/MTA-STS/BIMI email auth audit, HTTP security headers, security.txt, subdomains from certificate transparency and a 0–100 security score." />
+  <style>
+    :root { color-scheme: dark; --bg:#0b1020; --card:#121a2e; --line:#243050; --text:#e8edf7; --muted:#9aa8c4; --accent:#68e1b5; --accent2:#7db7ff; }
+    * { box-sizing: border-box; }
+    body { margin:0; font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; background:radial-gradient(1200px 600px at 20% -10%, #1a2547 0%, var(--bg) 55%); color:var(--text); }
+    a { color:var(--accent2); }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 72px; }
+    header { display:flex; align-items:center; gap:14px; margin-bottom: 36px; }
+    header img { width:56px; height:56px; border-radius:14px; background:#1a2547; }
+    header h1 { font-size: 1.35rem; margin:0; }
+    header p { margin:2px 0 0; color:var(--muted); font-size:.9rem; }
+    h2 { font-size: 1.6rem; margin: 42px 0 12px; }
+    h3 { margin: 0 0 6px; font-size: 1.05rem; }
+    .hero h2 { font-size: 2.2rem; line-height:1.2; margin: 0 0 14px; }
+    .hero p { font-size: 1.1rem; color: var(--muted); max-width: 760px; }
+    .btns { display:flex; flex-wrap:wrap; gap:10px; margin: 20px 0 8px; }
+    .btn { display:inline-block; padding: 10px 16px; border-radius: 10px; text-decoration:none; font-weight:600; background: var(--accent); color:#072018; }
+    .btn.secondary { background: var(--card); color: var(--text); border:1px solid var(--line); }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:14px; margin-top: 16px; }
+    .card { background: var(--card); border:1px solid var(--line); border-radius: 14px; padding: 18px; }
+    .card p { color: var(--muted); margin: 6px 0 0; font-size: .95rem; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em; background:#0a1226; border:1px solid var(--line); border-radius:6px; padding:1px 5px; }
+    pre { background:#0a1226; border:1px solid var(--line); border-radius:12px; padding:14px; overflow:auto; font-size:.86rem; }
+    table { width:100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { text-align:left; padding: 10px 12px; border-bottom:1px solid var(--line); vertical-align: top; font-size:.94rem; }
+    th { color: var(--muted); font-weight:600; }
+    .muted { color: var(--muted); }
+    footer { margin-top: 48px; color: var(--muted); font-size: .86rem; border-top:1px solid var(--line); padding-top: 18px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="icon.webp" alt="Domain Recon MCP icon" />
+    <div>
+      <h1>Domain Recon MCP</h1>
+      <p>Passive domain recon &amp; email-authentication tools for AI agents</p>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h2>Audit any domain’s security posture from your AI agent.</h2>
+    <p>Spend one tool call, get a structured dossier: DNS records, SPF/DMARC/DKIM, MTA-STS, BIMI, HTTP security headers, tech-stack hints, <code>robots.txt</code> / <code>security.txt</code>, certificate-transparency subdomains, prioritized findings and a 0–100 grade. Public data only — no login, no browser, no active scanning.</p>
+    <div class="btns">
+      <a class="btn" href="https://mcpize.com/mcp/domain-recon-mcp">Connect on MCPize (free tier)</a>
+      <a class="btn secondary" href="https://github.com/molotow11/domain-recon-mcp">GitHub</a>
+      <a class="btn secondary" href="https://apify.com/molotow11/domain-recon-scanner">Apify Actor</a>
+      <a class="btn secondary" href="https://rapidapi.com/molotow11/api/domain-recon">RapidAPI</a>
+    </div>
+    <p class="muted">Endpoint: <code>https://domain-recon-mcp.mcpize.run/mcp</code> (Streamable HTTP + OAuth)</p>
+  </section>
+
+  <h2>5 tools</h2>
+  <div class="grid">
+    <div class="card">
+      <h3><code>domain_recon</code></h3>
+      <p>Full dossier: DNS, email security, headers, tech stack, files, subdomains, findings, score/grade. Args: <code>domain</code>, <code>include_subdomains</code>, <code>subdomain_limit</code>.</p>
+    </div>
+    <div class="card">
+      <h3><code>domain_email_security</code></h3>
+      <p>Quick DNS + SPF/DMARC/DKIM + MX posture check. Args: <code>domain</code>.</p>
+    </div>
+    <div class="card">
+      <h3><code>discover_subdomains</code></h3>
+      <p>Subdomain enumeration from certificate-transparency logs (crt.sh). Args: <code>domain</code>, <code>limit</code>.</p>
+    </div>
+    <div class="card">
+      <h3><code>email_auth_audit</code></h3>
+      <p>Full email-auth &amp; deliverability audit: SPF lookups/policy, DMARC policy/alignment/reporting, DKIM, MTA-STS (DNS + policy), BIMI, MX provider, prioritized remediation. Args: <code>domain</code>.</p>
+    </div>
+    <div class="card">
+      <h3><code>check_dmarc_spf</code></h3>
+      <p>Fast DNS-only triage: MX provider, SPF, DMARC, DKIM. Args: <code>domain</code>.</p>
+    </div>
+  </div>
+
+  <h2>Try these prompts</h2>
+  <div class="card">
+    <p>“Audit example.com’s email authentication and tell me the top fixes.”</p>
+    <p>“Run a passive recon dossier on acme.com — which security headers or DNS issues stand out?”</p>
+    <p>“Find subdomains of example.com from certificate transparency.”</p>
+    <p>“Compare the security grades of stripe.com and square.com.”</p>
+  </div>
+
+  <h2>Connect</h2>
+  <p>Add the hosted server to any client that supports remote MCP (Streamable HTTP + OAuth), or connect via the MCPize listing.</p>
+<pre>{
+  "mcpServers": {
+    "domain-recon": {
+      "type": "http",
+      "url": "https://domain-recon-mcp.mcpize.run/mcp",
+      "headers": { "Authorization": "Bearer &lt;your-mcpize-token&gt;" }
+    }
+  }
+}</pre>
+  <p class="muted">Discovery: <code>https://domain-recon-mcp.mcpize.run/.well-known/oauth-protected-resource</code> · Registry name: <code>io.github.molotow11/domain-recon-mcp</code></p>
+
+  <h2>Pricing</h2>
+  <table>
+    <tr><th>Plan</th><th>Price</th><th>Included</th></tr>
+    <tr><td>Free</td><td>$0</td><td>100 calls / month</td></tr>
+    <tr><td>Pro</td><td>$19 / month</td><td>10,000 calls / month</td></tr>
+    <tr><td>Enterprise</td><td>$99 / month</td><td>100,000 calls / month + priority support</td></tr>
+  </table>
+  <p class="muted">Plans and terms are managed on <a href="https://mcpize.com/mcp/domain-recon-mcp">MCPize</a>.</p>
+
+  <h2>Prefer REST or no agent framework?</h2>
+  <p>The same scanners are available as:</p>
+  <table>
+    <tr><th>Product</th><th>Channel</th></tr>
+    <tr><td>Domain Recon</td><td><a href="https://apify.com/molotow11/domain-recon-scanner">Apify</a> · <a href="https://rapidapi.com/molotow11/api/domain-recon">RapidAPI</a> · REST <code>GET /v1/recon</code></td></tr>
+    <tr><td>Email Auth Auditor</td><td><a href="https://apify.com/molotow11/email-auth-auditor">Apify</a> · <a href="https://rapidapi.com/molotow11/api/email-auth-auditor1">RapidAPI</a> · REST <code>GET /v1/email-auth</code></td></tr>
+  </table>
+
+  <footer>
+    <p>Passive checks only. Only analyze domains you own or are authorized to assess. Scores are a hygiene heuristic, not a security audit or certification. DKIM detection probes common selectors only. crt.sh lookups are best-effort.</p>
+    <p>© molotow11 · <a href="https://mcpize.com/mcp/domain-recon-mcp">MCPize listing</a> · <a href="https://github.com/molotow11/domain-recon-mcp">GitHub repo</a></p>
+  </footer>
+</div>
+</body>
+</html>

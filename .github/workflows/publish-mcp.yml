@@ -1,0 +1,42 @@
+name: Publish to MCP Registry
+
+# Publishes server.json to the official MCP Registry via GitHub OIDC (no stored secrets).
+# Namespace io.github.molotow11/* is granted by the repository owner's OIDC identity.
+on:
+  push:
+    branches: [main]
+    paths:
+      - server.json
+      - .github/workflows/publish-mcp.yml
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.46
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Download and verify mcp-publisher
+        run: |
+          set -euo pipefail
+          base="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output mcp-publisher.tar.gz "${base}/mcp-publisher_linux_amd64.tar.gz"
+          curl --fail --location --silent --show-error --output mcp-publisher.tar.gz.sigstore.json "${base}/mcp-publisher_linux_amd64.tar.gz.sigstore.json"
+          curl --fail --location --silent --show-error --output checksums.txt "${base}/registry_1.8.46_checksums.txt"
+          grep 'mcp-publisher_linux_amd64.tar.gz' checksums.txt | sha256sum -c -
+          tar xzf mcp-publisher.tar.gz mcp-publisher
+          chmod +x mcp-publisher
+
+      - name: Validate server.json
+        run: ./mcp-publisher validate
+
+      - name: Authenticate to MCP Registry
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish
+        run: ./mcp-publisher publish
