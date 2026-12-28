@@ -4,6 +4,8 @@ Passive domain recon and email-authentication tools for AI agents — DNS, SPF/D
 
 Hosted remote MCP server (Streamable HTTP) by [molotow11](https://github.com/molotow11).
 
+[![Domain Recon MCP on Glama](https://glama.ai/mcp/connectors/io.github.molotow11/domain-recon-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.molotow11/domain-recon-mcp) [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.molotow11%2Fdomain--recon--mcp-blue)](https://registry.modelcontextprotocol.io/v0/servers?search=domain-recon)
+
 ## Tools
 
 | Tool | What it does |
