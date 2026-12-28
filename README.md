@@ -22,7 +22,7 @@ Only analyze domains you own or are authorized to assess.
 The server is hosted on MCPize with OAuth, quotas and billing handled by the gateway.
 
 - **Marketplace listing (recommended):** https://mcpize.com/mcp/domain-recon-mcp
-- **MCP endpoint:** `https://domain-recon-mcp.mcpize.run/mcp`
+- **MCP endpoint:** `https://domain-recon-mcp.mcpize.run`
 - **OAuth protected-resource metadata:** `https://domain-recon-mcp.mcpize.run/.well-known/oauth-protected-resource`
 - **Health check:** `https://domain-recon-mcp.mcpize.run/health`
 
@@ -33,7 +33,7 @@ MCP clients that support remote Streamable HTTP + OAuth can add the endpoint and
   "mcpServers": {
     "domain-recon": {
       "type": "http",
-      "url": "https://domain-recon-mcp.mcpize.run/mcp",
+      "url": "https://domain-recon-mcp.mcpize.run",
       "headers": {
         "Authorization": "Bearer <your-mcpize-token>"
       }

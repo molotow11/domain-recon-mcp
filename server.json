@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.molotow11/domain-recon-mcp",
   "description": "Passive domain recon & email-auth (SPF/DMARC/DKIM/MTA-STS) security posture tools for agents.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "title": "Domain Recon MCP",
   "websiteUrl": "https://mcpize.com/mcp/domain-recon-mcp",
   "repository": {
@@ -19,7 +19,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://domain-recon-mcp.mcpize.run/mcp"
+      "url": "https://domain-recon-mcp.mcpize.run"
     }
   ]
 }
