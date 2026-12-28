@@ -100,7 +100,8 @@ Prefer REST or no agent framework? The same scanners are available as:
 ## Links
 
 - **MCPize listing:** https://mcpize.com/mcp/domain-recon-mcp
-- **Official MCP Registry name:** `io.github.molotow11/domain-recon-mcp`
+- **Official MCP Registry name:** `io.github.molotow11/domain-recon-mcp` (v0.1.1)
+- **Glama connector:** https://glama.ai/mcp/connectors/io.github.molotow11/domain-recon-mcp
 - **Landing page:** https://molotow11.github.io/domain-recon-mcp/
 
 ## License
