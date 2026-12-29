@@ -13,8 +13,8 @@ Hosted remote MCP server (Streamable HTTP) by [molotow11](https://github.com/mol
 | `domain_recon` | Full passive dossier: DNS, email security, HTTP headers, tech stack, robots/security.txt, CT subdomains, findings, score/grade. Args: `domain`, `include_subdomains` (default true), `subdomain_limit` (1–200, default 50). |
 | `domain_email_security` | Legacy lightweight email summary: SPF/DMARC/DKIM + MX presence, no MTA-STS/BIMI or remediation. Prefer `email_auth_audit` for a complete audit or `check_dmarc_spf` for fast triage. Args: `domain`. |
 | `discover_subdomains` | Certificate-transparency subdomain enumeration via crt.sh only. Args: `domain`, `limit` (1–500, default 100). |
-| `email_auth_audit` | **Recommended complete email-authentication and deliverability audit:** SPF lookup count/policy, DMARC policy/alignment/reporting, DKIM common selectors, MTA-STS (DNS + policy/mode), BIMI, MX provider detection, prioritized remediation, score/grade. Args: `domain`. |
-| `check_dmarc_spf` | Fast DNS-only email triage: MX provider, SPF, DMARC, DKIM + remediation, score; skips MTA-STS policy fetch and BIMI. Args: `domain`. |
+| `email_auth_audit` | **Recommended complete email-authentication and deliverability audit:** SPF lookup count/policy, DMARC policy/alignment/reporting, DKIM (tri-state `detected` / `not_detected` / `unknown`; optional `dkim_selectors` for custom/SES selectors), MTA-STS (DNS + policy/mode), BIMI, MX provider detection, prioritized remediation, score/grade. Args: `domain`, optional `dkim_selectors`. |
+| `check_dmarc_spf` | Fast DNS-only email triage: MX provider, SPF, DMARC, DKIM (tri-state; optional `dkim_selectors`) + remediation, score; skips MTA-STS policy fetch and BIMI. Args: `domain`, optional `dkim_selectors`. |
 
 All tools only read public data: public DNS, public HTTPS pages, and public certificate-transparency logs. No login, no browser, no active scanning.
 Only analyze domains you own or are authorized to assess.
